@@ -38,24 +38,59 @@ Use [custom_fields.yml](custom_fields.yml) for the custom field definitions and 
 
 ## Set up each iPhone
 
-1. In the plugin settings copy **Webhook URL**. Keep it private. Anyone with this URL can read or change the board. Use it only on trusted phones.
-2. In Shortcuts tap **+** and name the shortcut **Send a Pigeon**.
-3. Add **Ask for Input**. Choose **Text** and use “What shall the pigeon carry?” as the prompt. Rename the output variable **Note**.
-4. Add **Format Date**, choose **Current Date** as its input, and set Date Format to **Custom**. Use `MMM d · h:mm a`. This uses the phone's local time. Include the date so the display stays accurate overnight.
-5. Add **URL** and paste the private webhook URL. Add **Get Contents of URL** using that URL. Expand its options, choose **POST**, then **JSON** for Request Body. Build this tree with **Add new field**. The first three keys are siblings. Select the two variable tokens from Shortcuts.
+### 1. Copy your webhook URL
 
-```text
-merge_strategy    Text          stream
-stream_limit      Number        8
-merge_variables   Dictionary
-  messages        Array
-    Item 1        Dictionary
-      sender      Text          pigeon_1
-      sent_at     Text          [Formatted Date]
-      body        Text          [Note]
-```
+In TRMNL, open the plugin settings and copy **Webhook URL**. Keep it private. Anyone with this URL can read or change the board.
 
-6. Add **Show Result** for the first test and select the response from Get Contents of URL. Send one short note from each phone, using a different sender ID on each. Confirm both notes remain in the second response or in the plugin preview. If only the latest survives, check the top-level stream fields. Remove Show Result after testing to keep the log private. For a spoken confirmation, add **Speak Text** with “Pigeon dispatched!” after checking for a successful response. Add the shortcut to the Home Screen with [the pigeon icon](pigeon-post.png).
+### 2. Create the shortcut
+
+Open **Shortcuts** on your iPhone, tap **+**, and name the shortcut **Send a Pigeon**.
+
+### 3. Ask for the message
+
+Search for **Ask for Input** and add it. Choose **Text**, then tap the prompt and enter **What shall the pigeon carry?**
+
+That’s all for this step. Shortcuts saves your answer automatically. **You don’t need to rename anything.** You’ll select the answer in step 5.
+
+### 4. Format the time
+
+Add **Format Date**. If Shortcuts filled in the previous action’s answer, tap the input and change it to **Current Date**. Expand the action, set **Date Format** to **Custom**, and enter `MMM d · h:mm a`. This uses the phone’s local time.
+
+### 5. Send the message to TRMNL
+
+Add **URL** and paste the webhook URL from step 1. Add **Get Contents of URL** directly below it. Expand its options, set **Method** to **POST**, and choose **JSON** for **Request Body**.
+
+Tap **Add new field** three times to create the top-level fields.
+
+| Key | Type | Value |
+|---|---|---|
+| `merge_strategy` | Text | `stream` |
+| `stream_limit` | Number | `8` |
+| `merge_variables` | Dictionary | Open this to add the message below |
+
+Inside **merge_variables**, add an **Array** named `messages`. Open **messages**, tap **Add new item**, and choose **Dictionary**. Open **Item 1** and add three **Text** fields.
+
+| Key | What to put in the value field |
+|---|---|
+| `sender` | Type this phone’s [sender ID](#register-your-pigeons), such as `pigeon_1`. |
+| `sent_at` | Select **Formatted Date** from the **Format Date** action. |
+| `body` | Select **Provided Input** from the **Ask for Input** action. |
+
+**How to select the two variables**
+
+1. Tap the empty value beside `body`, then tap **Select Variable** above the keyboard.
+2. Scroll up to **Ask for Input**. Tap the blue result directly underneath it, usually labeled **Provided Input**.
+3. Repeat for `sent_at`, this time tapping the blue **Formatted Date** result under **Format Date**.
+
+Both values should appear as blue pills. If you type the words “Provided Input” yourself, every pigeon will deliver those exact words. [Apple’s guide to Magic Variables](https://support.apple.com/guide/shortcuts/use-variables-apdd02c2780c/ios) explains how the picker works.
+
+### 6. Test the delivery
+
+Add **Show Result** and select the output of **Get Contents of URL**. Run the shortcut and enter a short note. Check that the response contains your message and a timestamp.
+
+Send a second note. Both should appear in the response or the TRMNL preview. If only the newest remains, check that `merge_strategy` and `stream_limit` are at the top level, alongside `merge_variables`.
+
+Remove **Show Result** after testing to keep the log private. For a spoken confirmation, add **Speak Text** with “Pigeon dispatched!” after checking for a successful response. You can add the shortcut to your Home Screen with [the pigeon icon](pigeon-post.png). On each additional phone, use its own sender ID.
 
 Use plain text and keep notes under 80 characters. The display limits each note to two lines. Long notes can be cut off. Sender names are self-reported. Avoid sharing a configured shortcut publicly.
 
