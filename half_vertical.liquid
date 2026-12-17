@@ -1,0 +1,118 @@
+{% assign hour = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%H" | plus: 0 %}
+{% if hour < 6 or hour >= 21 %}
+  {% assign shift = 'night' %}
+  {% assign caption = 'One eye shut. One ear on the letterbox.' %}
+{% elsif hour < 12 %}
+  {% assign shift = 'morning' %}
+  {% assign caption = 'First flight, right after breakfast.' %}
+{% elsif hour < 17 %}
+  {% assign shift = 'afternoon' %}
+  {% assign caption = 'Cleared for takeoff.' %}
+{% else %}
+  {% assign shift = 'evening' %}
+  {% assign caption = 'On crumb patrol until bedtime.' %}
+{% endif %}
+{% capture pigeon %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" {% if messages.size > 0 %}width="80" height="54"{% else %}width="240" height="164"{% endif %} fill="white" stroke="black" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+  {% if shift == 'night' %}
+    <path fill="black" d="M48 9A18 18 0 1 0 68 33Q44 38 48 9Z"/>
+    <path d="M83 12v12m-6-6h12m-62 39v10m-5-5h10"/>
+  {% elsif shift == 'morning' %}
+    <circle cx="35" cy="32" r="14"/>
+    <path d="M35 5v6m0 42v6M8 32h6m42 0h6M16 13l5 5m29 29 5 5m0-39-5 5M21 47l-5 5"/>
+  {% endif %}
+  {% unless shift == 'afternoon' %}
+    <path d="M36 126h113m-66-18-2 17m0-6 10 7m13-17 2 15m0-6 10 8"/>
+  {% endunless %}
+  {% case shift %}
+    {% when 'evening' %}<g transform="rotate(30 97 90) translate(0 2)">
+    {% when 'night' %}<g transform="translate(0 10)">
+    {% when 'afternoon' %}<g transform="translate(1 -9) rotate(-8 92 75)">
+    {% else %}<g>
+  {% endcase %}
+    <path fill="black" d="M63 81 9 93l14 8-6 6 62-4"/>
+    <path stroke="white" stroke-width="2" d="m28 98 27-5"/>
+    <path d="M42 92Q51 61 97 56Q112 53 114 41C118 8 161 14 159 46Q157 58 151 65C147 112 112 121 78 112Q60 108 42 92Z"/>
+    <path fill="black" d="M113 43C113 11 158 9 159 44L151 65Q133 79 111 66L101 55Q111 53 113 43Z"/>
+    <path stroke="white" stroke-width="2.5" fill="none" d="M112 55q12 12 26 7m-23-13 8 5"/>
+    <path d="m156 40 20 9-20 1Z"/>
+    {% if shift == 'night' %}
+      <path stroke="white" fill="none" d="M133 40q6 9 13 0"/>
+    {% else %}
+      <circle cx="140" cy="38" r="7" stroke="none"/>
+      <circle cx="142" cy="38" r="3.6" fill="black" stroke="none"/>
+    {% endif %}
+    {% if shift == 'afternoon' %}
+      <path d="M112 74Q96 37 41 10Q40 24 56 38L33 26Q34 42 54 54L31 46Q35 67 68 78Q93 93 112 74Z"/>
+      <path fill="none" d="M61 41 77 53M59 57l13 7M5 62h17M13 75h21"/>
+      <path d="M168 49v14"/>
+      <g transform="rotate(12 166 80)">
+        <rect x="144" y="63" width="46" height="31" rx="2"/>
+        <path fill="none" d="m145 65 22 16 22-16m-43 27 14-15m28 15-14-15"/>
+      </g>
+    {% else %}
+      <path d="M33 91Q54 80 67 65C88 43 124 58 116 80Q104 109 33 91Z"/>
+      <path fill="none" stroke-width="6" d="M69 67q0 14 17 23M59 77q2 9 10 14"/>
+      <path fill="none" stroke-width="2.5" d="M94 66q-1 7 6 7m-11 5q1 6 6 5m8-6q0 4 4 4"/>
+    {% endif %}
+  </g>
+  {% if shift == 'evening' %}
+    <path fill="black" d="m174 122 4-5 3 5zm-19 6 3-3 2 3zm34-15 2-2 1 3Z"/>
+  {% endif %}
+</svg>
+{% endcapture %}
+{% assign registry = trmnl.plugin_settings.custom_fields_values %}
+{% assign slots = 'pigeon_1,pigeon_2,pigeon_3,pigeon_4' | split: ',' %}
+<div class="layout layout--col layout--stretch-x gap--small">
+  <div class="flex flex--row flex--left gap--medium h--[60px]">
+    {% if messages.size > 0 %}{{ pigeon }}{% endif %}
+    <div class="flex flex--col flex--left gap--none">
+      <span class="title title--large">PIGEON POST</span>
+      <span class="label" data-clamp="1">{{ registry.household_name | default: shift | upcase | escape }}</span>
+    </div>
+  </div>
+  <div class="border--h"></div>
+  {% if messages.size > 0 %}
+    <div class="flex flex--col flex--bottom grow w--full gap--none">
+      {% assign start = messages.size | minus: 4 | at_least: 0 %}
+      {% for note in messages offset: start limit: 4 %}
+        {% assign sender = note.sender | strip %}
+        {% assign designation = 'visiting_pigeon' %}
+        {% assign person = sender | default: 'Guest' %}
+        {% if slots contains sender %}
+          {% assign name_key = sender | append: '_name' %}
+          {% assign title_key = sender | append: '_title' %}
+          {% assign person = registry[name_key] | strip %}
+          {% if person == blank %}
+            {% assign person = sender | replace: '_', ' ' | capitalize %}
+          {% else %}
+            {% assign designation = registry[title_key] | default: 'visiting_pigeon' %}
+          {% endif %}
+        {% elsif sender == 'Postmaster' or sender == 'system' %}
+          {% assign designation = 'chief_of_beaks' %}
+          {% assign person = 'Pigeon Post' %}
+        {% elsif sender contains 'pigeon_' %}
+          {% assign person = 'Guest' %}
+        {% endif %}
+        {% case forloop.rindex %}
+          {% when 4 %}{% assign ink = 'text--gray-25' %}
+          {% when 3 %}{% assign ink = 'text--gray-15' %}
+          {% else %}{% assign ink = 'text--black' %}
+        {% endcase %}
+        <div class="flex flex--col flex--left flex--center-y w--full h--[90px] gap--small">
+          <div class="flex flex--row flex--between w--full gap--small">
+            <span class="label {% if forloop.last %}label--filled{% else %}{{ ink }}{% endif %}" data-clamp="1">{{ designation | replace: '_', ' ' | upcase | escape }}</span>
+            <span class="label label--small {{ ink }}" data-clamp="1">{{ person | truncate: 12 | escape }} · {{ note.sent_at | escape }}</span>
+          </div>
+          <span class="text--left w--full description description--xlarge {% if forloop.last %}text--bold{% endif %} {{ ink }}" data-clamp="2">{{ note.body | escape }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="flex flex--col flex--center grow gap--medium">
+      {{ pigeon }}
+      <span class="title text--center">{{ caption }}</span>
+      <span class="description description--large text--center">Say “Hey Siri, Send a Pigeon” to leave a note.</span>
+    </div>
+  {% endif %}
+</div>

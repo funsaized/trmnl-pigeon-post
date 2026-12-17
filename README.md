@@ -2,7 +2,7 @@
 
 *Same-day delivery. Weather permitting.*
 
-Say “Hey Siri, Send a Pigeon” to leave a note on your household’s TRMNL display. Each sender has a postal title. The latest five notes appear in order, with the newest at the bottom and older notes fading as new mail arrives.
+Say “Hey Siri, Send a Pigeon” to leave a note on your household’s TRMNL display. Each sender has a postal title. The board shows five notes in full screen or four in split view. New notes land at the bottom and older ones fade as they move up.
 
 | Mail delivered | Awaiting a delivery |
 | :---: | :---: |
@@ -14,6 +14,16 @@ Say “Hey Siri, Send a Pigeon” to leave a note on your household’s TRMNL di
 2. Paste [custom_fields.yml](custom_fields.yml) into **Custom Fields** and save. Register at least one pigeon using the fields below.
 3. Copy [full.liquid](full.liquid) into the full-screen markup editor and save. Add the plugin to your display’s playlist. The layout targets 800 × 480 landscape with TRMNL Framework 3.4.
 4. Follow the iPhone setup below or send a test note with [send.py](send.py). TRMNL stores the latest eight notes. No separate server is required.
+
+## Put Pigeon Post beside a photo
+
+The optional half-vertical view shows the four newest notes in a 400 × 480 column. It uses the same webhook, profiles, time-of-day pigeon and message history as the full screen.
+
+1. Open the existing plugin’s markup editor. Paste [half_vertical.liquid](half_vertical.liquid) into **Half Vertical** and save. Keep the full view in place.
+2. In [Playlist](https://help.trmnl.com/en/articles/17434699-playlists), choose **Add Plugin** and select the side-by-side layout. Choose your photo plugin on the left and Pigeon Post on the right.
+3. Save the mashup. Hide the individual playlist entries if you want the two plugins to appear together every time. To return to full screen, show the original entry again.
+
+![Half-vertical Pigeon Post showing four fictional notes](previews/half-vertical.png)
 
 ## Register your pigeons
 
