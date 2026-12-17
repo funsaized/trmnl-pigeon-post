@@ -1,0 +1,78 @@
+- keyname: household_name
+  field_type: string
+  name: Household name
+  optional: true
+  maxlength: 24
+  description: Appears under Pigeon Post. Leave blank to keep just the masthead.
+- keyname: pigeon_1_name
+  field_type: string
+  name: Pigeon 1 – first name
+  description: Set sender to pigeon_1 in this person's Shortcut.
+  optional: true
+  maxlength: 12
+- keyname: pigeon_1_title
+  field_type: select
+  name: Pigeon 1 – postal designation
+  optional: true
+  options:
+    - "Wing Commander": wing_commander
+    - "Captain Crumbs": captain_crumbs
+    - "Chief of Beaks": chief_of_beaks
+    - "Flight Lieutenant": flight_lieutenant
+    - "Duchess of Dispatch": duchess_of_dispatch
+    - "Visiting Pigeon": visiting_pigeon
+  default: wing_commander
+- keyname: pigeon_2_name
+  field_type: string
+  name: Pigeon 2 – first name
+  description: Set sender to pigeon_2 in this person's Shortcut.
+  optional: true
+  maxlength: 12
+- keyname: pigeon_2_title
+  field_type: select
+  name: Pigeon 2 – postal designation
+  optional: true
+  options:
+    - "Wing Commander": wing_commander
+    - "Captain Crumbs": captain_crumbs
+    - "Chief of Beaks": chief_of_beaks
+    - "Flight Lieutenant": flight_lieutenant
+    - "Duchess of Dispatch": duchess_of_dispatch
+    - "Visiting Pigeon": visiting_pigeon
+  default: captain_crumbs
+- keyname: pigeon_3_name
+  field_type: string
+  name: Pigeon 3 – first name
+  description: Set sender to pigeon_3 in this person's Shortcut.
+  optional: true
+  maxlength: 12
+- keyname: pigeon_3_title
+  field_type: select
+  name: Pigeon 3 – postal designation
+  optional: true
+  options:
+    - "Wing Commander": wing_commander
+    - "Captain Crumbs": captain_crumbs
+    - "Chief of Beaks": chief_of_beaks
+    - "Flight Lieutenant": flight_lieutenant
+    - "Duchess of Dispatch": duchess_of_dispatch
+    - "Visiting Pigeon": visiting_pigeon
+  default: chief_of_beaks
+- keyname: pigeon_4_name
+  field_type: string
+  name: Pigeon 4 – first name
+  description: Set sender to pigeon_4 in this person's Shortcut.
+  optional: true
+  maxlength: 12
+- keyname: pigeon_4_title
+  field_type: select
+  name: Pigeon 4 – postal designation
+  optional: true
+  options:
+    - "Wing Commander": wing_commander
+    - "Captain Crumbs": captain_crumbs
+    - "Chief of Beaks": chief_of_beaks
+    - "Flight Lieutenant": flight_lieutenant
+    - "Duchess of Dispatch": duchess_of_dispatch
+    - "Visiting Pigeon": visiting_pigeon
+  default: flight_lieutenant

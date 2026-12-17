@@ -1,0 +1,12 @@
+# Local TRMNL setup, personal previews and planning notes
+/AGENTS.md
+/refs/
+/PLAN.md
+/previews/profiles.png
+/settings.yml
+*.zip
+.env*
+*.shortcut
+__pycache__/
+*.pyc
+.DS_Store
