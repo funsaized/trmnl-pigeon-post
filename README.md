@@ -4,7 +4,9 @@
 
 Say “Hey Siri, Send a Pigeon” to leave a note on your household’s TRMNL display. Each sender has a postal title. The latest five notes appear in order, with the newest at the bottom and older notes fading as new mail arrives.
 
-![Pigeon Post awaiting an afternoon delivery](previews/empty.png)
+| Mail delivered | Awaiting a delivery |
+| :---: | :---: |
+| <img src="previews/messages.png" width="400" alt="Five household notes about a cat getting a second lunch"> | <img src="previews/empty.png" width="400" alt="The afternoon pigeon carrying an envelope above the Siri prompt"> |
 
 ## Set up TRMNL
 
