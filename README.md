@@ -38,6 +38,17 @@ Use [custom_fields.yml](custom_fields.yml) for the custom field definitions and 
 
 ## Set up each iPhone
 
+### Download Send a Pigeon
+
+1. On your iPhone, copy **Webhook URL** from your private TRMNL plugin settings.
+2. In Safari, [download Send a Pigeon](https://github.com/funsaized/trmnl-pigeon-post/raw/refs/heads/main/shortcuts/Send%20a%20Pigeon.shortcut). Open the downloaded file in **Files → Downloads**, then follow the prompts in Shortcuts.
+3. Paste the webhook URL and enter this phone’s sender ID, such as `pigeon_1`. Complete the import, then run **Send a Pigeon** and send a test note. Allow the connection to your TRMNL domain if prompted.
+4. On the next phone, download the same blank file and choose a different sender ID. Keep the configured copy private.
+
+The [Shortcut source](shortcuts/Send%20a%20Pigeon.cherri) was compiled with Cherri and signed using Shortcuty before any personal settings were added. The signed workflow was checked against the source workflow. Installation on iOS still needs device testing.
+
+If you prefer to build it by hand, follow the steps below.
+
 ### 1. Copy your webhook URL
 
 In TRMNL, open the plugin settings and copy **Webhook URL**. Keep it private. Anyone with this URL can read or change the board.

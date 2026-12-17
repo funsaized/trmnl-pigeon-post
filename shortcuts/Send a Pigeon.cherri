@@ -1,0 +1,27 @@
+#include 'actions/calendar'
+#include 'actions/web'
+#define glyph envelope
+#define color blue
+#question webhook "Paste the private Webhook URL from your TRMNL Pigeon Post settings." ""
+#question profile "Enter this phone's sender ID (pigeon_1, pigeon_2, pigeon_3 or pigeon_4)." "pigeon_1"
+
+const endpoint = text(webhook)
+const sender = text(profile)
+const note = prompt("What shall the pigeon carry?")
+const now = currentDate()
+const stamp = formatDate("{now}", "Custom", "MMM d · h:mm a")
+const response = jsonRequest("{endpoint}", "POST", {
+    "merge_strategy": "stream",
+    "stream_limit": 8,
+    "merge_variables": {
+        "messages": [
+            {"sender": "{sender}", "sent_at": "{stamp}", "body": "{note}"}
+        ]
+    }
+})
+@result = "{response}"
+if @result contains "merge_variables" {
+    show("Pigeon dispatched!")
+} else {
+    show("Delivery unconfirmed. Check Pigeon Post before sending again.")
+}
